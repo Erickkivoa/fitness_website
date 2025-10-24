@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Squats Workout</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<script>
+    // Redirect if not logged in
+    const loggedUser = localStorage.getItem('loggedInUser');
+    if (!loggedUser) {
+        location.href = 'login.html';
+    }
+
+    // Logout function must be defined before the button can call it
+    function logout() {
+        localStorage.removeItem('loggedInUser');
+        location.href = 'index.html';
+    }
+
+    // Optional: expose username to be shown in the header later
+    window.__loggedUser = loggedUser;
+</script>
+
+<!-- 2: Header with Logout button -->
+<header class="bg-dark text-white p-3 d-flex align-items-center justify-content-between">
+    <div>
+        <h1 class="h5 mb-0">Erick's Fitness Hub</h1>
+        <small class="text-muted">Train Smart. Stay Strong.</small>
+    </div>
+
+    <div>
+        <span id="usernameDisplay" class="me-3 text-white-50"></span>
+        <!-- The button calls logout(); logout() is already defined above -->
+        <button id="logoutBtn" class="btn btn-sm btn-outline-light" onclick="logout()">Logout</button>
+    </div>
+</header>
+
+<!-- 3: Page content -->
+<main class="container mt-4">
+    <h2>Workout content here</h2>
+    <p>Protected workout videos and instructions.</p>
+</main>
+
+<!-- 4: Script to fill username display (runs after DOM elements exist) -->
+<script>
+    // show username if available
+    const nameEl = document.getElementById('usernameDisplay');
+    if (nameEl && window.__loggedUser) {
+        nameEl.textContent = window.__loggedUser;
+    }
+
+    // If you prefer attaching event listener instead of inline onclick:
+    // const btn = document.getElementById('logoutBtn');
+    // if (btn) btn.addEventListener('click', logout);
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+<header class="bg-dark text-white text-center p-4">
+    <h1>Squats Training</h1>
+    <p>Build lower body strength and power</p>
+</header>
+
+<main class="container mt-4">
+    <div class="mb-4">
+        <h3>Perfect Squat Form</h3>
+        <iframe width="100%" height="315" src="https://www.youtube.com/embed/aclHkVaku9U" allowfullscreen></iframe>
+    </div>
+    <div class="mb-4">
+        <h3>Bodyweight Squat Challenge</h3>
+        <iframe width="100%" height="315" src="https://www.youtube.com/embed/YaXPRqUwItQ" allowfullscreen></iframe>
+    </div>
+    <div class="mb-4">
+        <h3>Booty & Thigh Sculpt</h3>
+        <iframe width="100%" height="315" src="https://www.youtube.com/embed/2pLT-olgUJs" allowfullscreen></iframe>
+    </div>
+</main>
+</body>
+</html>

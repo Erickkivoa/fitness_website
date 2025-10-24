@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Login</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container py-5">
+    <div class="card mx-auto" style="max-width:420px;">
+        <div class="card-body">
+            <h4 class="card-title mb-3">Login</h4>
+            <form id="loginForm" novalidate>
+                <div class="mb-3">
+                    <label class="form-label">Username or Email</label>
+                    <input id="userOrEmail" class="form-control" required />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Password</label>
+                    <input id="password" type="password" class="form-control" required />
+                </div>
+                <button class="btn btn-primary w-100" type="submit">Login</button>
+            </form>
+
+            <p class="text-center mt-3 mb-0">No account? <a href="signup.html">Sign up</a></p>
+        </div>
+    </div>
+</div>
+
+<script>
+    async function sha256(text) {
+        const enc = new TextEncoder();
+        const data = enc.encode(text);
+        const hash = await crypto.subtle.digest('SHA-256', data);
+        return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2,'0')).join('');
+    }
+
+    function loadUsers() {
+        try { return JSON.parse(localStorage.getItem('users') || '{}'); }
+        catch { return {}; }
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async function(e){
+        e.preventDefault();
+        const id = document.getElementById('userOrEmail').value.trim();
+        const password = document.getElementById('password').value;
+        if (!id || !password) return alert('Fill both fields');
+
+        const users = loadUsers();
+        // find by username first, or by email
+        let foundUserKey = null;
+        if (users[id]) {
+            foundUserKey = id;
+        } else {
+            for (const k of Object.keys(users)) {
+                if (users[k].email === id.toLowerCase()) {
+                    foundUserKey = k;
+                    break;
+                }
+            }
+        }
+        if (!foundUserKey) return alert('No account found with that username or email');
+
+        const pwHash = await sha256(password);
+        if (users[foundUserKey].passwordHash !== pwHash) return alert('Incorrect password');
+
+        localStorage.setItem('loggedInUser', foundUserKey);
+        location.href = 'index.html';
+    });
+</script>
+</body>
+</html>
